@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio TKJ | Nama Kamu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        /* Import Font Modern */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #00d2ff; /* Warna biru cyan khas teknologi */
+    --secondary-color: #3a7bd5;
+    --dark-bg: #0f172a;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-light: #f1f5f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Navigation --- */
+header {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 1.2rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span { color: var(--primary-color); }
+
+nav ul { display: flex; list-style: none; }
+
+nav ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    opacity: 0.8;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh;
+    background: radial-gradient(circle at center, rgba(0, 210, 255, 0.1) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #00d2ff, #91eaff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: auto;
+    color: #94a3b8;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    margin-top: 30px;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 210, 255, 0.4);
+}
+
+/* --- Sections --- */
+section {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+/* --- Skill Cards (Glassmorphism) --- */
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.skill-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.4s;
+    text-align: center;
+}
+
+.skill-card i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.skill-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+}
+
+/* --- Project Grid --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.project-item {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+}
+
+.project-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    filter: grayscale(30%);
+    transition: 0.5s;
+}
+
+.project-item:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+.project-item h4, .project-item p {
+    padding: 15px 20px;
+}
+
+.project-item p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    padding-top: 0;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    nav ul { display: none; } /* Untuk simple-nya kita sembunyikan di mobile */
+}
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">TKJ<span>Portfolio</span></div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Halo, Saya <span class="highlight">Nama Kamu</span></h1>
+            <p>Siswa Teknik Komputer & Jaringan yang berfokus pada Network Administration & Cyber Security.</p>
+            <a href="#projects" class="btn">Lihat Projek</a>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Keahlian Teknis</h2>
+        <div class="skill-container">
+            <div class="skill-card">
+                <i class="fas fa-network-wired"></i>
+                <h3>Networking</h3>
+                <p>Konfigurasi Mikrotik, Cisco (CCNA), VLAN, dan Routing Static/Dynamic.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-server"></i>
+                <h3>Server Admin</h3>
+                <p>Instalasi Linux Server (Debian/Ubuntu), Web Server (Apache/Nginx), dan DNS.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-tools"></i>
+                <h3>Hardware</h3>
+                <p>Perakitan PC, Troubleshooting Hardware, dan Instalasi OS.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projek Unggulan</h2>
+        <div class="project-grid">
+            <div class="project-item">
+                <img src="https://via.placeholder.com/300x200" alt="Project 1">
+                <h4>Topologi Jaringan Kantor</h4>
+                <p>Mendesain dan simulasi jaringan menggunakan Cisco Packet Tracer.</p>
+            </div>
+            <div class="project-item">
+                <img src="https://via.placeholder.com/300x200" alt="Project 2">
+                <h4>Hotspot Mikrotik & Radius</h4>
+                <p>Membangun sistem login hotspot dengan limitasi bandwidth per user.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Nama Kamu - TKJ Specialist</p>
+    </footer>
+</body>
+</html>
